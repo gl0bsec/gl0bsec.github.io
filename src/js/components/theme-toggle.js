@@ -52,7 +52,8 @@ class ThemeToggle extends HTMLElement {
           /* Inherited from the page, so the focus ring tracks the site's radius. */
           border-radius: var(--radius, 0.35rem);
           cursor: pointer;
-          opacity: 0.7;
+          /* Overridable from the page: custom properties cross the shadow boundary. */
+          opacity: var(--toggle-opacity, 0.7);
         }
         button:hover { opacity: 1; }
         /* With the frame gone this is the only boundary the button ever draws,

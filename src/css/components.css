@@ -25,7 +25,9 @@
      box starts exactly here, at every width. 1.75rem is where desktop already
      sat (120.1px of padding less the 92.3px it was lifted). */
   padding-block: 1.75rem clamp(1.5rem, 4vw, 3rem);
-  margin-bottom: 0;
+  /* Pulls the Projects section up by 9% of the hero's height without
+     shrinking the hero itself, which would also shrink the globe. */
+  margin-bottom: calc(min(72vh, 34.2rem) * -0.09);
 }
 
 ascii-globe {
@@ -59,7 +61,7 @@ ascii-globe pre {
 .hero__title {
   margin: 0;
   /* 1.5x the h1 default; --step-3 is fluid, so scale the whole curve. */
-  font-size: calc((var(--step-3) * 1.5 + 1px) * 1.02);
+  font-size: calc((var(--step-3) * 1.5 + 1px) * 1.02 * 1.10);
   /* Holds the tagline to two or three lines instead of one long measure. */
   max-width: 22ch;
 }
@@ -100,11 +102,26 @@ ascii-globe pre {
   padding-inline: calc(1.25rem * var(--card-scale));
 }
 .card h3 { margin: 0; font-size: calc(var(--step-1) * var(--card-scale)); }
-.card h3 a { color: var(--title-preview); }
+.card h3 a { color: var(--card-title); }
 .card p { margin: 0; color: var(--ink-muted); font-size: calc(var(--step--1) * var(--card-scale)); }
 .card a { text-decoration: none; }
 .card a::after { content: ""; position: absolute; inset: 0; }
-.card { position: relative; }
+.card {
+  position: relative;
+  /* Transparent rather than removed: the 1px stays so the hover border
+     below doesn't shift the card's contents. */
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+/* The whole card is the link (see a::after above), so lift on hover and on
+   keyboard focus alike. Reduced motion is handled globally in base.css. */
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--rule), var(--accent) 35%);
+}
 
 .tags {
   display: flex;
